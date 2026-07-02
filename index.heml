@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RID工作室 · 欢迎加入</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(150deg, #f0f4fe 0%, #e6ecfa 100%);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            padding: 24px;
+        }
+
+        .card {
+            max-width: 860px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 60px;
+            padding: 64px 52px 54px;
+            box-shadow:
+                0 34px 56px -24px rgba(10, 22, 50, 0.28),
+                inset 0 1px 2px rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.25s ease;
+        }
+
+        /* 装饰光晕 */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: -80px;
+            width: 320px;
+            height: 280px;
+            background: radial-gradient(circle at 30% 40%, rgba(66, 123, 255, 0.12), transparent 70%);
+            pointer-events: none;
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            bottom: -60px;
+            right: -40px;
+            width: 250px;
+            height: 220px;
+            background: radial-gradient(circle at 70% 60%, rgba(168, 94, 255, 0.10), transparent 65%);
+            pointer-events: none;
+        }
+
+        .card>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 小标 */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(23, 33, 63, 0.045);
+            padding: 6px 24px 6px 20px;
+            border-radius: 64px;
+            border: 1px solid rgba(55, 75, 130, 0.07);
+            backdrop-filter: blur(4px);
+            margin-bottom: 24px;
+            font-size: 14px;
+            font-weight: 510;
+            letter-spacing: 0.5px;
+            color: #1f2a4a;
+        }
+
+        .badge-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #3466ff;
+            box-shadow: 0 0 0 3px rgba(52, 102, 255, 0.18);
+        }
+
+        /* 主标题 */
+        .rid-title {
+            font-size: 72px;
+            font-weight: 720;
+            line-height: 1.05;
+            letter-spacing: -1.5px;
+            color: #0a122c;
+            margin-bottom: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: center;
+            gap: 6px 20px;
+        }
+
+        .rid-title .highlight {
+            background: linear-gradient(138deg, #1f3fdb 0%, #7a3dff 88%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            padding-right: 4px;
+        }
+
+        .rid-sub {
+            font-size: 26px;
+            font-weight: 420;
+            color: #263055;
+            background: rgba(41, 53, 95, 0.035);
+            padding: 8px 32px;
+            border-radius: 999px;
+            display: inline-block;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(61, 79, 133, 0.07);
+            margin: 6px 0 26px 0;
+            letter-spacing: 2.5px;
+        }
+
+        .rid-sub span {
+            font-weight: 620;
+            color: #172754;
+        }
+
+        .divider-wave {
+            width: 164px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #708ad0, #af81f0, transparent);
+            margin: 14px auto 26px;
+            border-radius: 99px;
+            opacity: 0.30;
+        }
+
+        .desc {
+            font-size: 19px;
+            line-height: 1.65;
+            color: #1d2748;
+            max-width: 590px;
+            margin: 0 auto 28px;
+            font-weight: 410;
+            background: rgba(242, 247, 255, 0.50);
+            padding: 14px 30px;
+            border-radius: 44px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(165, 184, 238, 0.13);
+        }
+
+        .desc strong {
+            font-weight: 630;
+            color: #0d208a;
+        }
+
+        /* 按钮组 */
+        .action-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 22px 32px;
+            margin-top: 18px;
+        }
+
+        .btn-join {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            background: linear-gradient(148deg, #16284f, #0e1b3e);
+            color: #fff;
+            border: none;
+            padding: 18px 48px;
+            border-radius: 64px;
+            font-size: 22px;
+            font-weight: 570;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            box-shadow: 0 12px 26px -10px rgba(11, 24, 59, 0.40);
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            text-decoration: none;
+        }
+
+        .btn-join:hover {
+            transform: scale(1.02);
+            box-shadow: 0 16px 34px -12px rgba(16, 31, 71, 0.45);
+            background: linear-gradient(148deg, #1a305a, #112249);
+        }
+
+        .btn-join:active {
+            transform: scale(0.97);
+        }
+
+        .btn-join svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        .social-hint {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #31426e;
+            font-size: 15px;
+            font-weight: 460;
+            background: rgba(234, 241, 254, 0.65);
+            padding: 6px 22px 6px 18px;
+            border-radius: 46px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(185, 203, 243, 0.18);
+        }
+
+        .social-hint .pulse-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #2e8555;
+            box-shadow: 0 0 0 3px rgba(46, 133, 85, 0.15);
+            animation: pulse-green 2s infinite;
+        }
+
+        @keyframes pulse-green {
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.65;
+                transform: scale(0.90);
+            }
+        }
+
+        .footer-note {
+            margin-top: 42px;
+            font-size: 14px;
+            color: #42537e;
+            opacity: 0.70;
+            letter-spacing: 0.5px;
+            border-top: 1px solid rgba(108, 137, 197, 0.10);
+            padding-top: 28px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px 20px;
+        }
+
+        .footer-note a {
+            color: #1d3a7a;
+            text-decoration: none;
+            border-bottom: 1px dotted rgba(29, 58, 122, 0.20);
+        }
+
+        .footer-note a:hover {
+            border-bottom-color: #1d3a7a;
+        }
+
+        .group-number {
+            font-weight: 550;
+            color: #132458;
+            background: rgba(69, 107, 209, 0.09);
+            padding: 2px 12px;
+            border-radius: 32px;
+            letter-spacing: 0.8px;
+        }
+
+        @media (max-width: 540px) {
+            .card {
+                padding: 36px 22px 32px;
+                border-radius: 38px;
+            }
+            .rid-title {
+                font-size: 46px;
+                gap: 4px 10px;
+            }
+            .rid-sub {
+                font-size: 20px;
+                padding: 6px 18px;
+            }
+            .desc {
+                font-size: 17px;
+                padding: 12px 18px;
+            }
+            .btn-join {
+                padding: 14px 32px;
+                font-size: 19px;
+            }
+            .social-hint {
+                font-size: 13px;
+                padding: 4px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <!-- 标识 -->
+        <div class="badge">
+            <span class="badge-dot"></span>
+            RID · 创造者社区
+        </div>
+
+        <!-- 主标题 -->
+        <h1 class="rid-title">
+            <span>rid</span>
+            <span class="highlight">工作室</span>
+        </h1>
+
+        <div class="rid-sub">
+            ✦ <span>欢迎加入</span> ✦
+        </div>
+
+        <div class="divider-wave"></div>
+
+        <p class="desc">
+            <strong>RID 工作室</strong> —— 跨界创作者、工程师与设计师的聚集地。<br />
+            探索数字体验的边界，用代码与创意构建未来产品。<br />
+            无论你是什么段位，这里都有属于你的位置。
+        </p>
+
+        <!-- 行动区域 -->
+        <div class="action-group">
+            <!-- QQ 加群按钮：群号 980805806 -->
+            <a class="btn-join"
+            href="https://qm.qq.com/cgi-bin/qm/qr?group_code=980805806"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="点击加入QQ群：980805806">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+                <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm-1 15v-4H7v-2h4V7h2v4h4v2h-4v4h-2z"/>
+            </svg>
+            加入QQ群
+        </a>
+
+        <div class="social-hint">
+            <span class="pulse-dot"></span>
+            群号 <span class="group-number">980805806</span> · 等你来
+        </div>
+    </div>
+
+    <!-- 底部 -->
+    <div class="footer-note">
+        <span>© 2026 RID Studio</span>
+        <span>·</span>
+        <span>联系：<a href="#">hello@rid.studio</a></span>
+        <span>·</span>
+        <span>远程 · 开放工位</span>
+    </div>
+</div>
+
+</body>
+</html>
